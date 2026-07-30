@@ -1,0 +1,7 @@
+test: tests/integration/test_cli_and_graph.py::test_graph_has_exact_substantive_topology
+constraint: VAL-TOP-001, VAL-TOP-003, Validation Gate C
+message: AssertionError: assert ('author', 'orchestrator') in {('__start__', 'orchestrator'), ('orchestrator', '__end__')}
+reproduction: build_graph(InMemorySaver()).get_graph() and inspect its public edge set.
+observed: the public graph description omits all active-role return edges and conditional destinations.
+expected: the compiled graph exposes the canonical active-node-to-Orchestrator topology for adapter validation.
+

@@ -1,0 +1,35 @@
+schema_version: domain.process/v1
+identity:
+  program_id: domain-reference
+  process_id: direct-convergence
+  run_id: golden-direct-run
+  branch_id: root
+policy:
+  max_cycles: 8
+  max_retries: 2
+  allow_safe_parallelism: false
+fixture:
+  object_ids:
+    contract: golden-contract
+    validation_reference: golden-validation
+    result: golden-result
+    evidence: golden-evidence
+    verdict: golden-verdict
+  authored_target:
+    statement: This is Domain.
+    product_promise: Upload the file. Recover the work. Continue safely.
+  authored_acceptance:
+    criteria:
+      - id: statement_exact
+        operation: exact_match
+        actual_path: result.statement
+        expected: This is Domain.
+      - id: evidence_binds_result
+        operation: exact_dependency
+        required_dependency_kind: result
+  expected_result:
+    statement: This is Domain.
+  expected_evidence:
+    observation: deterministic_fixture
+    statement_observed: This is Domain.
+

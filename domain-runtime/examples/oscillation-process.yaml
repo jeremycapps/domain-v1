@@ -1,0 +1,40 @@
+schema_version: domain.process/v1
+identity:
+  program_id: domain-reference
+  process_id: oscillation
+  run_id: golden-oscillation-run
+  branch_id: root
+policy:
+  max_cycles: 6
+fixture:
+  object_ids:
+    contract: oscillation-contract
+    validation_reference: oscillation-validation
+    result: oscillation-result
+    evidence: oscillation-evidence
+    verdict: oscillation-verdict
+  authored_target:
+    statement: This is Domain.
+  authored_acceptance:
+    criteria:
+      - id: statement_exact
+        operation: exact_match
+        actual_path: result.statement
+        expected: This is Domain.
+      - id: evidence_binds_result
+        operation: exact_dependency
+        required_dependency_kind: result
+  expected_result:
+    statement: Never reached.
+  result_versions:
+    - statement: State A
+    - statement: State B
+  expected_evidence:
+    observation: deterministic_fixture
+    statement_observed: nonconforming
+  evidence_versions:
+    - observation: deterministic_fixture
+      statement_observed: State A
+    - observation: deterministic_fixture
+      statement_observed: State B
+

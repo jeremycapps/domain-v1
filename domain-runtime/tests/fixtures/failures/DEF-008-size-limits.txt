@@ -1,0 +1,8 @@
+tests:
+- tests/unit/test_admission_integrity.py::test_event_size_limit_is_enforced_before_admission
+- tests/unit/test_admission_integrity.py::test_evidence_size_limit_is_enforced_before_admission
+constraints: VAL-SCH-004
+message: Failed: DID NOT RAISE <class 'domain_runtime.protocol.failures.DomainError'>
+observed: proposals exceeding max_event_bytes and max_evidence_bytes are admitted.
+expected: canonical run-policy size limits are enforced before admission as structured invalid_input failures.
+

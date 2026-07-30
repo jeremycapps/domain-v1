@@ -1,0 +1,51 @@
+schema_version: domain.process/v1
+identity:
+  program_id: domain-reference
+  process_id: validation-change
+  run_id: golden-validation-change-run
+  branch_id: root
+policy:
+  max_cycles: 8
+fixture:
+  request_validation_change: true
+  author_revision_mode: validation_only
+  object_ids:
+    contract: validation-change-contract
+    validation_reference: validation-change-rules
+    result: validation-change-result
+    evidence: validation-change-evidence
+    verdict: validation-change-verdict
+  authored_target:
+    statement: This is Domain.
+  authored_acceptance:
+    criteria:
+      - id: statement_exact
+        operation: exact_match
+        actual_path: result.statement
+        expected: This is Domain.
+      - id: evidence_binds_result
+        operation: exact_dependency
+        required_dependency_kind: result
+  authored_acceptance_versions:
+    - criteria:
+        - id: statement_exact
+          operation: exact_match
+          actual_path: result.statement
+          expected: This is Domain.
+        - id: evidence_binds_result
+          operation: exact_dependency
+          required_dependency_kind: result
+    - criteria:
+        - id: statement_exact
+          operation: exact_match
+          actual_path: result.statement
+          expected: This is Domain.
+        - id: evidence_binds_result
+          operation: exact_dependency
+          required_dependency_kind: result
+  expected_result:
+    statement: This is Domain.
+  expected_evidence:
+    observation: deterministic_fixture
+    statement_observed: This is Domain.
+

@@ -1,0 +1,9 @@
+DEF-021
+Canonical case: EC-020
+Expected: when parallel LangGraph nodes write one unreduced state field, the
+runtime returns structured Domain failure concurrent_update_conflict and
+admits no snapshot.
+Observed: LangGraph InvalidUpdateError escapes graph.invoke without Domain
+failure mapping.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/integration/test_cli_and_graph.py::test_ec020_parallel_unreduced_write_is_structured_conflict

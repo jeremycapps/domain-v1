@@ -1,0 +1,4 @@
+from domain_runtime.roles.deterministic import DeterministicImplementer
+
+ImplementerFunction = DeterministicImplementer
+

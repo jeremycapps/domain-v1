@@ -1,0 +1,7 @@
+test: tests/recovery/test_recovery.py::test_escalation_resume_is_coherent_and_invalid_resolution_cannot_advance
+constraint: VAL-PER-005, VAL-PER-006, EC-027, EC-028
+message: DomainError: resolution does not match suspended frontier
+reproduction: suspend, attempt one resolution with a wrong frontier hash, confirm the Domain frontier is unchanged, then resume with the correct frontier hash using the same checkpointer.
+observed: the second valid resume replays the prior invalid resolution and fails.
+expected: invalid resolution leaves the run suspended and permits a subsequent valid resolution.
+

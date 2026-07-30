@@ -1,0 +1,10 @@
+DEF-022
+Canonical case: EC-040
+Expected: when the contract/reference state changes, a query bound to the old
+reference cannot silently measure the new frontier or share one trajectory;
+the observation or resulting motion remains unknown until an explicit rebase.
+Observed: measure accepts the stale reference_state, emits a numeric value for
+the changed frontier, and motion computes a comparable velocity because both
+observations contain the same stale query.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_protocol_kernel.py::test_ec040_contract_reference_change_cannot_share_measurement_trajectory

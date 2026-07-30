@@ -1,0 +1,102 @@
+{
+  "schema_version": "domain.validation-report/v1",
+  "role": "verifier",
+  "base_frontier_hash": "f0c639ddbcad7d8e3b91dacd567d3e320766bcb0990f4fb6e2520c13f5429b7d",
+  "implementation_identity": {
+    "implementation_frontier_sha256": "792072202d937f427f5fe901f6ecfbf66eb7f9fe46475b97a48459579df63901",
+    "result_v19_hash": "d1c749770e701251955ec795f6668c77a7b2c220206a2a158fa39b2b6579224b",
+    "evidence_v19_hash": "c34bd6150343e5c678451f1ccafb9e940260903d98380e39880616eb9a0bc7ef",
+    "dependency_lockfile_sha256": "ee984d57ba5daa0d4d3ef60bce3f93aeb4a61a63cacfbbfcf94c713b6a846c1e"
+  },
+  "exact_command": ".venv/bin/python -m pytest -q tests",
+  "offline": true,
+  "model_credentials_required": false,
+  "counts": {
+    "collected": 88,
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0,
+    "expected_failed": 0
+  },
+  "static_checks": {
+    "ruff": {
+      "command": ".venv/bin/ruff check src tests",
+      "status": "passed"
+    },
+    "mypy": {
+      "command": ".venv/bin/mypy src",
+      "status": "passed",
+      "source_files": 50
+    },
+    "smoke": {
+      "command": ".venv/bin/python tools/smoke.py",
+      "status": "passed"
+    }
+  },
+  "gates": {
+    "A_static_protocol": "passed",
+    "B_deterministic_kernel": "passed",
+    "C_langgraph_adapter": "passed",
+    "D_recovery": "passed",
+    "E_portable_output": "passed",
+    "F_optional_model_adapter": "not_required"
+  },
+  "property_test_seeds": ["hypothesis:derandomize"],
+  "mutation": {
+    "score": 1.0,
+    "killed": 9,
+    "total_required_critical": 9,
+    "status": "passed",
+    "source_mutants": {
+      "killed": 8,
+      "survived": 0
+    },
+    "manual_semantic_all_to_any": {
+      "killed": 1,
+      "survived": 0
+    },
+    "surviving_critical_mutations": []
+  },
+  "fault_injection_coverage": {
+    "pre_side_effect_role_failure": "passed",
+    "post_side_effect_pre_return_failure": "passed",
+    "post_convergence_pre_snapshot_commit_crash": "passed",
+    "post_snapshot_commit_pre_response_crash": "passed",
+    "checkpoint_reprojection": "passed",
+    "cross_run_resume": "passed",
+    "shared_thread_rejection": "passed"
+  },
+  "snapshot_verification": {
+    "path": "examples/expected-snapshot.yaml",
+    "file_sha256": "2362948288853e148ec4e9f5c893be79c732460839e2e1bd2e3f85c12dc493e5",
+    "command": ".venv/bin/domain verify examples/expected-snapshot.yaml",
+    "valid": true,
+    "frontier_hash": "84fbaa2f4154314e34c332c4014e3b13287097128274eeea2ec25e6249789a72",
+    "snapshot_hash": "e08e7506dc8c37dc039d7c7d021e1b1417b058c63fc88b17f39bb97a078871d1",
+    "langgraph_required": false
+  },
+  "edge_case_matrix": {
+    "declared": 50,
+    "executable": 50,
+    "passed": 50,
+    "failed": 0,
+    "fully_executable": true,
+    "ledger": "tests/fixtures/edge-case-matrix.yaml",
+    "collection_audit": "passed"
+  },
+  "resolved_defects": [
+    "DEF-001", "DEF-002", "DEF-003", "DEF-004", "DEF-005", "DEF-006",
+    "DEF-007", "DEF-008", "DEF-009", "DEF-010", "DEF-011", "DEF-012",
+    "DEF-013", "DEF-014", "DEF-015", "DEF-016", "DEF-017", "DEF-018",
+    "DEF-019", "DEF-020", "DEF-021", "DEF-022", "DEF-023", "DEF-024",
+    "DEF-025"
+  ],
+  "unresolved_defects": [],
+  "verdict": {
+    "conformance": "conforming",
+    "signal": "next",
+    "repair_target": null,
+    "snapshot_admission_eligible": true
+  },
+  "timestamp": "2026-07-29T21:45:00Z"
+}

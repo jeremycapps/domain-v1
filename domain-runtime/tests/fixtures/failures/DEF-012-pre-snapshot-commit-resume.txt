@@ -1,0 +1,10 @@
+DEF-012
+Canonical case: EC-024
+Expected: after convergence is computed but before the snapshot commit, restart
+reevaluates the durable frontier or atomically completes it, admitting exactly
+one snapshot.
+Observed: the durable frontier remains running with no snapshot, and
+run_deterministic rejects re-entry with "run already exists without recoverable
+closure" rather than continuing from admitted state.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_ec024_resume_after_convergence_before_snapshot_commit_finishes_once

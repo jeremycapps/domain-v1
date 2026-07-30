@@ -1,0 +1,290 @@
+schema_version: domain.snapshot/v1
+identity:
+  program_id: domain-reference
+  process_id: direct-convergence
+  run_id: golden-direct-run
+  branch_id: root
+  parent_run_id: null
+  parent_snapshot_id: null
+cycle_ordinal: 3
+event_ordinal: 5
+frontier_hash: 84fbaa2f4154314e34c332c4014e3b13287097128274eeea2ec25e6249789a72
+policy:
+  allow_safe_parallelism: false
+  max_cycles: 8
+  max_event_bytes: 65536
+  max_evidence_bytes: 1048576
+  max_retries: 2
+  max_state_bytes: 8388608
+  schema_version: domain.policy/v1
+objects:
+- ref:
+    object_id: golden-contract
+    kind: contract
+    version: 1
+    content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+  producing_role: author
+  producing_cycle: 1
+  dependencies: []
+  payload:
+    product_promise: Upload the file. Recover the work. Continue safely.
+    statement: This is Domain.
+- ref:
+    object_id: golden-validation
+    kind: validation_reference
+    version: 1
+    content_hash: cea7503ef8328e29c6883df3dde687e00ef5bff81b84ab9b5f0874e8efde5733
+  producing_role: author
+  producing_cycle: 1
+  dependencies: []
+  payload:
+    criteria:
+    - actual_path: result.statement
+      expected: This is Domain.
+      id: statement_exact
+      operation: exact_match
+    - id: evidence_binds_result
+      operation: exact_dependency
+      required_dependency_kind: result
+- ref:
+    object_id: golden-result
+    kind: result
+    version: 1
+    content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+  producing_role: implementer
+  producing_cycle: 2
+  dependencies:
+  - object_id: golden-contract
+    kind: contract
+    version: 1
+    content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+  payload:
+    statement: This is Domain.
+- ref:
+    object_id: golden-evidence
+    kind: evidence
+    version: 1
+    content_hash: c1fae2dd385bf52db34ef28023d563f74912a06739b1e476ce1bdad8d237d226
+  producing_role: implementer
+  producing_cycle: 2
+  dependencies:
+  - object_id: golden-result
+    kind: result
+    version: 1
+    content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+  payload:
+    observation: deterministic_fixture
+    statement_observed: This is Domain.
+- ref:
+    object_id: golden-verdict
+    kind: verdict
+    version: 1
+    content_hash: 30f87a6ea7284331b4e14511ffd4621f18e9bfdd0f37449b52283cf609c2d82c
+  producing_role: verifier
+  producing_cycle: 3
+  dependencies:
+  - object_id: golden-contract
+    kind: contract
+    version: 1
+    content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+  - object_id: golden-validation
+    kind: validation_reference
+    version: 1
+    content_hash: cea7503ef8328e29c6883df3dde687e00ef5bff81b84ab9b5f0874e8efde5733
+  - object_id: golden-result
+    kind: result
+    version: 1
+    content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+  - object_id: golden-evidence
+    kind: evidence
+    version: 1
+    content_hash: c1fae2dd385bf52db34ef28023d563f74912a06739b1e476ce1bdad8d237d226
+  payload:
+    conformance: conforming
+    criteria_outcomes:
+    - criterion_id: statement_exact
+      passed: true
+    - criterion_id: evidence_binds_result
+      passed: true
+    evidence_sufficiency: sufficient
+    meaning_change_required: false
+    repair_targets: []
+relations:
+  contract:
+    object_id: golden-contract
+    kind: contract
+    version: 1
+    content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+  validation_reference:
+    object_id: golden-validation
+    kind: validation_reference
+    version: 1
+    content_hash: cea7503ef8328e29c6883df3dde687e00ef5bff81b84ab9b5f0874e8efde5733
+  result_and_evidence:
+    result:
+      object_id: golden-result
+      kind: result
+      version: 1
+      content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+    evidence:
+      object_id: golden-evidence
+      kind: evidence
+      version: 1
+      content_hash: c1fae2dd385bf52db34ef28023d563f74912a06739b1e476ce1bdad8d237d226
+  authored_state:
+    role: author
+    status: settled
+    input_frontier_hash: 1bafb3fc6b0d22479e3a4bfaab2668fad5a74f225805e0b24076644ce6e46e41
+    versions_read: []
+    versions_written:
+    - object_id: golden-contract
+      kind: contract
+      version: 1
+      content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+    - object_id: golden-validation
+      kind: validation_reference
+      version: 1
+      content_hash: cea7503ef8328e29c6883df3dde687e00ef5bff81b84ab9b5f0874e8efde5733
+    pending_reason: null
+    signal: next
+    escalation: null
+  implemented_state:
+    role: implementer
+    status: settled
+    input_frontier_hash: 1873a05fdb26ab61fefaaa681ea5a8b3526b8579abc52ed2cdceaca8ffebd652
+    versions_read:
+    - object_id: golden-contract
+      kind: contract
+      version: 1
+      content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+    versions_written:
+    - object_id: golden-result
+      kind: result
+      version: 1
+      content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+    - object_id: golden-evidence
+      kind: evidence
+      version: 1
+      content_hash: c1fae2dd385bf52db34ef28023d563f74912a06739b1e476ce1bdad8d237d226
+    pending_reason: null
+    signal: next
+    escalation: null
+  verified_state:
+    role: verifier
+    status: settled
+    input_frontier_hash: dc7846d76567defe4746b0216b5a739aa0646a633337840779d08cc0498131d8
+    versions_read:
+    - object_id: golden-contract
+      kind: contract
+      version: 1
+      content_hash: 7d15c61aaafdf466686dc7386c401843f59860d44d2b07bfd121e6c744ee8831
+    - object_id: golden-validation
+      kind: validation_reference
+      version: 1
+      content_hash: cea7503ef8328e29c6883df3dde687e00ef5bff81b84ab9b5f0874e8efde5733
+    - object_id: golden-result
+      kind: result
+      version: 1
+      content_hash: bbd83ea56a9bbcdbb9bc12a1a132e4fefd5f766f5b463b57c4781aef075cc273
+    - object_id: golden-evidence
+      kind: evidence
+      version: 1
+      content_hash: c1fae2dd385bf52db34ef28023d563f74912a06739b1e476ce1bdad8d237d226
+    versions_written:
+    - object_id: golden-verdict
+      kind: verdict
+      version: 1
+      content_hash: 30f87a6ea7284331b4e14511ffd4621f18e9bfdd0f37449b52283cf609c2d82c
+    pending_reason: null
+    signal: next
+    escalation: null
+events:
+- event_id: golden-direct-run:start
+  role: orchestrator
+  signal: start
+  role_local_ordinal: 0
+  payload:
+    schema_version: domain.frontier/v1
+  ordinal: 1
+  cycle_ordinal: 0
+  content_hash: 045dad066a592e2f3613892d5ee8c2effc36edb33d04a8558539570e482a8cae
+- event_id: author:5f6315d05459e47d8b4d15f3:event:0
+  role: author
+  signal: next
+  role_local_ordinal: 0
+  payload: {}
+  ordinal: 2
+  cycle_ordinal: 1
+  content_hash: 73c820d0b94bc6d2fdda2ab3b6be0dfa805834f0d11e83e03603ebe795188f5c
+- event_id: implementer:98ac71a7d2a2f9306b05c195:event:0
+  role: implementer
+  signal: next
+  role_local_ordinal: 0
+  payload: {}
+  ordinal: 3
+  cycle_ordinal: 2
+  content_hash: 7f8d253f00bd7f3162cd1b7f3bbb9036c208ccd3091c0a8364f555c609613392
+- event_id: verifier:b693839b869cadb8976b2c36:event:0
+  role: verifier
+  signal: next
+  role_local_ordinal: 0
+  payload: {}
+  ordinal: 4
+  cycle_ordinal: 3
+  content_hash: cafb65b51855e2cbc6d834fc31a34642f9e3ba28497c6fdf3970f5ecbfefdc12
+- event_id: golden-direct-run:end
+  role: orchestrator
+  signal: end
+  role_local_ordinal: 0
+  payload:
+    admitted: true
+  ordinal: 5
+  cycle_ordinal: 3
+  content_hash: 9ed954201c7a4faf57e04ff11a8e8ec50fdba85b5eec19db059ab8baf1a8ec15
+convergence_report:
+  frontier_hash: 84fbaa2f4154314e34c332c4014e3b13287097128274eeea2ec25e6249789a72
+  converged: true
+  invariants:
+  - name: contract_valid
+    passed: true
+    detail: current contract exists and validates
+  - name: validation_reference_valid
+    passed: true
+    detail: current validation reference exists and validates
+  - name: result_current
+    passed: true
+    detail: result implements the exact current contract
+  - name: evidence_current
+    passed: true
+    detail: evidence supports the exact current result
+  - name: verdict_current
+    passed: true
+    detail: verdict evaluates exact current contract, validation, result, and evidence
+  - name: verdict_conforming
+    passed: true
+    detail: verdict is explicitly conforming
+  - name: author_settled
+    passed: true
+    detail: Author is locally settled
+  - name: implementer_settled
+    passed: true
+    detail: Implementer is locally settled
+  - name: verifier_settled
+    passed: true
+    detail: Verifier is locally settled
+  - name: no_stale_state
+    passed: true
+    detail: no artifact dependency is stale
+  - name: no_unadmitted_proposal
+    passed: true
+    detail: frontier contains admitted state only
+  - name: no_unresolved_work
+    passed: true
+    detail: no change, exception, escalation, or resolution remains
+  - name: integrity_valid
+    passed: true
+    detail: Pydantic/hash/ordinal validation passed
+  - name: frontier_coherent
+    passed: true
+    detail: all required heads resolve within one frontier
+snapshot_hash: e08e7506dc8c37dc039d7c7d021e1b1417b058c63fc88b17f39bb97a078871d1

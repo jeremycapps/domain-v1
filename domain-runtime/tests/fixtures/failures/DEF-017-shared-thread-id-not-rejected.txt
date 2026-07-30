@@ -1,0 +1,9 @@
+DEF-017
+Canonical case: EC-044
+Expected: validation rejects two distinct run identities configured with the
+same LangGraph thread ID before the second run executes.
+Observed: identities with the same run_id and different branch_id derive the
+same thread ID. With a shared checkpointer and separate Domain stores, both
+runs execute and converge instead of rejecting the configuration.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_ec044_two_distinct_runs_cannot_share_langgraph_thread_id

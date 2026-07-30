@@ -1,0 +1,327 @@
+title: "Domain One-Pager"
+updated: "2026-07-29"
+status: "core_complete"
+
+statement: "This is Domain."
+
+product_promise: "Upload the file. Recover the work. Continue safely."
+
+definition: >-
+  Domain is a synchronous convergence process in which three continuously
+  updating responsibilities—Author, Implementer, and Verifier—feed one
+  Orchestrator sink. When their shared state is current, conforming, and
+  settled, the sink emits a recoverable snapshot.
+
+core:
+  topology: "three active nodes plus one sink"
+
+  active_nodes:
+    author:
+      owns:
+        - meaning
+        - outcome
+        - contract
+        - validation_rules
+        - authority_boundary
+      function: >-
+        Continuously maintains what should become true and the conditions by
+        which that state can be accepted.
+
+    implementer:
+      owns:
+        - execution
+        - result
+        - evidence
+      reads:
+        - current_contract
+      function: >-
+        Continuously updates the result and evidence against the current
+        authored contract.
+
+    verifier:
+      owns:
+        - comparison
+        - verdict
+        - conformance
+      reads:
+        - current_validation_rules
+        - current_result
+        - current_evidence
+      function: >-
+        Continuously compares implemented reality with the authored acceptance
+        state and updates the verdict.
+
+  sink:
+    orchestrator:
+      owns:
+        - convergence
+        - sequence
+        - staleness
+        - closure
+      receives:
+        - authored_state
+        - implemented_state
+        - verified_state
+      does_not_own:
+        - authored_meaning
+        - implementation
+        - verification
+      function: >-
+        Reduces the three active node states, reactivates stale or incomplete
+        work through the control plane, and emits a snapshot only when the
+        graph has converged.
+
+core_graph:
+  topology: "three active nodes plus one sink"
+
+  nodes:
+    Author: "active node"
+    Implementer: "active node"
+    Verifier: "active node"
+    Orchestrator: "sink node"
+
+  relations:
+    - from: Author
+      relation: contract
+      to: Implementer
+      state: "current build instructions and outcome contract"
+
+    - from: Author
+      relation: validation_reference
+      to: Verifier
+      state: "current validation rules and acceptance state"
+
+    - from: Implementer
+      relation: result_and_evidence
+      to: Verifier
+      state: "current implemented result and supporting evidence"
+
+    - from: Author
+      relation: authored_state
+      to: Orchestrator
+      state: "contract readiness, authority state, and local settled status"
+
+    - from: Implementer
+      relation: implemented_state
+      to: Orchestrator
+      state: "result readiness, dependency state, and local settled status"
+
+    - from: Verifier
+      relation: verified_state
+      to: Orchestrator
+      state: "verdict, evidence status, conformance, and local settled status"
+
+  relation_principle: >-
+    The three active-node relations carry the substance of the work. The three
+    relations to the Orchestrator expose the current state required for
+    convergence, staleness detection, and closure.
+
+  signal_principle: >-
+    Start, next, change, exception, escalation, and end are events or control
+    signals emitted while these relations change. They are not the six edges of
+    the core graph.
+
+graph:
+  work_state_graph:
+    author: "active node"
+    implementer: "active node"
+    verifier: "active node"
+    orchestrator: "sink node"
+
+  control_plane:
+    principle: >-
+      The Orchestrator may reactivate a node, but scheduling is not substantive
+      work and does not make the Orchestrator a fourth active peer.
+
+  boundary_objects:
+    author_implementer:
+      current_state: "contract"
+      writer: "Author"
+      reader: "Implementer"
+
+    author_verifier:
+      current_state: "validation rules and acceptance state"
+      writer: "Author"
+      reader: "Verifier"
+
+    implementer_verifier:
+      current_state: "result and supporting evidence"
+      writer: "Implementer"
+      reader: "Verifier"
+
+  edge_principle: >-
+    An edge is a maintained coordination boundary produced by a relationship,
+    not merely a connection. Durable boundary artifacts remain independently
+    addressable objects in Domain's flat object space.
+
+process:
+  mode: "continuous synchronous convergence"
+
+  cycle:
+    - "Author updates the contract and validation rules."
+    - "Implementer reads the current contract and updates the result and evidence."
+    - "Verifier compares the current result and evidence with the current validation rules."
+    - "Orchestrator reduces all three states and checks for convergence."
+    - "Any stale, incomplete, or nonconforming state reactivates the responsible node."
+
+  synchronous_principle: >-
+    Synchronous means every closure decision is evaluated against one coherent
+    version frontier. The nodes need not write at the same instant, but no
+    result or verdict may be treated as current against a newer dependency.
+
+convergence:
+  fixed_point: "F(S*) = S*"
+
+  required:
+    - "The contract and validation rules are settled."
+    - "The result implements the current contract version."
+    - "The evidence supports the current result."
+    - "The verdict evaluates the current result using the current validation-rule version."
+    - "The verdict is conforming."
+    - "No boundary object is stale."
+    - "No node has a pending update."
+    - "No unresolved escalation remains."
+
+  local_completion: >-
+    Each active node may declare its own current state settled. A settled node
+    does not end the process.
+
+  end: >-
+    Only the Orchestrator declares end, after all three active nodes are settled
+    at the same coherent version frontier.
+
+output:
+  type: "recoverable convergence snapshot"
+  includes:
+    - contract_version
+    - validation_rule_version
+    - result_version
+    - evidence
+    - verdict
+    - event_ordinal
+  principle: >-
+    The output is not merely the result. It is the coherent state of authored
+    meaning, implemented reality, and verified conformance at closure.
+
+second_order_model:
+  definition: "Domain is a second-order convergence function."
+
+  kinematic_analogy:
+    equation: "x(t) = x_0 + v_0 t + 1/2 a t^2"
+    terms:
+      x_0: "The Author's reference state: contract and acceptance conditions."
+      v_0_t: "The Implementer's transformation of the current state."
+      half_a_t_squared: >-
+        Verification feedback changing subsequent implementation.
+      t: "The process ordinal across synchronized cycles."
+      x_t: "The combined state reduced by the Orchestrator sink."
+
+  acceleration:
+    velocity: "v_n = R_n - R_(n-1)"
+    discrete_form: "a_n = v_n - v_(n-1)"
+    principle: >-
+      The Verifier is not acceleration. Its comparison produces the correction
+      signal that determines whether and how the next implementation changes.
+      This gives the process second-order behavior: it can change how it
+      changes.
+
+  convergence: >-
+    At the fixed point, the authored and implemented states agree, velocity is
+    zero because no further result update is required, and acceleration is zero
+    because verification produces no new correction. The sink then admits the
+    coherent state as a recoverable snapshot.
+
+state_model:
+  canonical_shape:
+    objects: []
+    relations: []
+    events: []
+
+  object_examples:
+    - contract_version
+    - validation_rule_set
+    - result
+    - evidence
+    - verdict
+    - snapshot
+
+  relation_examples:
+    - "result implements contract_version"
+    - "verdict evaluates result"
+    - "verdict applies validation_rule_set"
+    - "snapshot includes contract_version"
+    - "snapshot includes result"
+    - "snapshot includes verdict"
+
+  event_examples:
+    - contract_updated
+    - validation_rules_updated
+    - result_updated
+    - verdict_updated
+    - node_settled
+    - node_reactivated
+    - escalation_raised
+    - snapshot_closed
+
+  invariant: >-
+    Every durable thing is stored once as an independently addressable object.
+    Relations connect objects. Events preserve the ordered execution truth from
+    which current state and projections can be recovered.
+
+program_model:
+  program: >-
+    The persistent governing body that preserves meaning, authority, state, and
+    continuity across process runs.
+
+  process: >-
+    The bounded three-node convergence function executed toward an authored
+    outcome.
+
+  run: "One invocation of a Process against a coherent input state."
+
+  snapshot: >-
+    The recoverable output admitted when the run converges.
+
+signals:
+  principle: >-
+    Start, next, change, exception, escalation, and end are events or control
+    signals produced during traversal. They are not the graph's six edges.
+
+  escalation: >-
+    Any active node may declare that it cannot continue legitimately within its
+    meaning, authority, evidence, or capability boundary. The sink stops or
+    suspends the run and routes the unresolved state outward.
+
+  change: >-
+    A request to revise an owned boundary object; it does not transfer ownership
+    of that object to the Orchestrator.
+
+  end: "The sink's declaration that the complete graph has converged."
+
+kernel_relationship:
+  body: "The portable object, relation, event, and snapshot state."
+  kernel: "Governs recovery, verification, admission, projection, and closure."
+  filesystem: "Projects authorized views of the body for agents and people."
+  surfaces: "Request bounded operations without mutating canonical state directly."
+
+actor_principle: >-
+  Gemini, Claude, OpenAI, Codex, Jeremy, teams, and organizational verticals are
+  not the architecture. They are actors temporarily assigned to the three
+  active responsibilities or to the convergence sink.
+
+supersedes:
+  - "The directed three-node graph whose six edges were start, next, change, exception, escalation, and end."
+  - "The Orchestrator as a fourth substantive peer role."
+  - "End as a role-level completion signal."
+  - "Relations as passive connections with no maintained boundary state."
+  - "A temporary Program as the irreducible unit of execution."
+
+keeper:
+  shortest_form: "Author + Implementer + Verifier -> Convergence Sink -> Snapshot"
+  role_form: >-
+    Author governs meaning. Implementer governs realization. Verifier governs
+    conformance. Orchestrator governs convergence.
+  system_form: >-
+    Three continuously updating responsibilities settle into one recoverable
+    state.
+  foundation: "This is the core on which everything else in Domain can build."

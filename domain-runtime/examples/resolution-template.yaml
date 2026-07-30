@@ -1,0 +1,8 @@
+run_id: replace-with-suspended-run-id
+frontier_hash: replace-with-suspended-frontier-hash
+escalation_id: replace-with-escalation-id
+supplied_by: user
+reactivate_role: verifier
+data:
+  approved: true
+

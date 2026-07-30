@@ -1,0 +1,163 @@
+schema_version: domain.validation-edge-matrix/v2
+cases:
+  - EC-001
+  - EC-002
+  - EC-003
+  - EC-004
+  - EC-005
+  - EC-006
+  - EC-007
+  - EC-008
+  - EC-009
+  - EC-010
+  - EC-011
+  - EC-012
+  - EC-013
+  - EC-014
+  - EC-015
+  - EC-016
+  - EC-017
+  - EC-018
+  - EC-019
+  - EC-020
+  - EC-021
+  - EC-022
+  - EC-023
+  - EC-024
+  - EC-025
+  - EC-026
+  - EC-027
+  - EC-028
+  - EC-029
+  - EC-030
+  - EC-031
+  - EC-032
+  - EC-033
+  - EC-034
+  - EC-035
+  - EC-036
+  - EC-037
+  - EC-038
+  - EC-039
+  - EC-040
+  - EC-041
+  - EC-042
+  - EC-043
+  - EC-044
+  - EC-045
+  - EC-046
+  - EC-047
+  - EC-048
+  - EC-049
+  - EC-050
+coverage:
+  EC-001:
+    - tests/unit/test_protocol_kernel.py::test_empty_frontier_schedules_only_author
+  EC-002:
+    - tests/integration/test_partial_state_edge_cases.py::test_partial_authored_heads_require_author[EC-002-contract]
+  EC-003:
+    - tests/integration/test_partial_state_edge_cases.py::test_partial_authored_heads_require_author[EC-003-validation_reference]
+  EC-004:
+    - tests/integration/test_partial_state_edge_cases.py::test_nonexistent_result_or_evidence_dependency_is_rejected[EC-004]
+  EC-005:
+    - tests/integration/test_partial_state_edge_cases.py::test_nonexistent_result_or_evidence_dependency_is_rejected[EC-005]
+  EC-006:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec006_verdict_omitting_evidence_dependency_is_rejected
+  EC-007:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec007_settled_nodes_without_verdict_schedule_verifier
+  EC-008:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec008_conforming_verdict_over_old_result_schedules_verifier
+  EC-009:
+    - tests/golden/test_golden_traces.py::test_golden_scenarios_have_exact_terminal_semantics[repair-process.yaml-converged]
+  EC-010:
+    - tests/golden/test_golden_traces.py::test_golden_scenarios_have_exact_terminal_semantics[contract-change-process.yaml-converged]
+  EC-011:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec011_contract_revision_stales_pending_result_path
+  EC-012:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec012_validation_only_revision_keeps_result_and_stales_verdict
+  EC-013:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec013_duplicate_implementer_result_is_idempotent
+  EC-014:
+    - tests/unit/test_admission_integrity.py::test_admission_rejects_same_version_with_different_content
+  EC-015:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec015_late_evidence_for_changed_result_is_rejected
+  EC-016:
+    - tests/integration/test_partial_state_edge_cases.py::test_ec016_verifier_cannot_consume_stale_result_evidence_pair
+  EC-017:
+    - tests/unit/test_protocol_kernel.py::test_active_role_end_is_rejected_at_schema_boundary
+  EC-018:
+    - tests/unit/test_admission_integrity.py::test_ec018_running_frontier_rejects_orchestrator_end_before_snapshot
+  EC-019:
+    - tests/unit/test_admission_integrity.py::test_ec019_store_rejects_snapshot_before_matching_final_frontier_merge
+  EC-020:
+    - tests/integration/test_cli_and_graph.py::test_ec020_parallel_unreduced_write_is_structured_conflict
+  EC-021:
+    - tests/unit/test_protocol_kernel.py::test_proposal_order_is_independent_of_completion_order
+    - tests/golden/test_golden_traces.py::test_direct_golden_snapshot_matches_committed_literal
+  EC-022:
+    - tests/recovery/test_recovery.py::test_ec022_timeout_before_side_effect_retries_safely
+  EC-023:
+    - tests/recovery/test_recovery.py::test_ec023_retry_after_external_side_effect_does_not_duplicate_effect
+  EC-024:
+    - tests/recovery/test_recovery.py::test_ec024_resume_after_convergence_before_snapshot_commit_finishes_once
+  EC-025:
+    - tests/recovery/test_recovery.py::test_ec025_resume_after_snapshot_commit_returns_existing_closure
+  EC-026:
+    - tests/recovery/test_recovery.py::test_ec026_each_active_role_escalation_suspends_without_snapshot[author]
+    - tests/recovery/test_recovery.py::test_ec026_each_active_role_escalation_suspends_without_snapshot[implementer]
+    - tests/recovery/test_recovery.py::test_ec026_each_active_role_escalation_suspends_without_snapshot[verifier]
+  EC-027:
+    - tests/recovery/test_recovery.py::test_escalation_resume_is_coherent_and_invalid_resolution_cannot_advance
+  EC-028:
+    - tests/recovery/test_recovery.py::test_escalation_resume_is_coherent_and_invalid_resolution_cannot_advance
+  EC-029:
+    - tests/recovery/test_recovery.py::test_ec029_resolution_from_another_run_is_structured_and_nonmutating
+  EC-030:
+    - tests/integration/test_terminal_edge_cases.py::test_ec030_converged_run_resume_requires_fork
+  EC-031:
+    - tests/unit/test_protocol_kernel.py::test_zero_cycle_budget_fails_closed
+  EC-032:
+    - tests/integration/test_terminal_edge_cases.py::test_ec032_exact_final_allowed_cycle_converges_once
+  EC-033:
+    - tests/integration/test_terminal_edge_cases.py::test_ec033_one_cycle_beyond_budget_is_not_speculated
+  EC-034:
+    - tests/golden/test_golden_traces.py::test_golden_scenarios_have_exact_terminal_semantics[oscillation-process.yaml-non_convergent]
+  EC-035:
+    - tests/integration/test_terminal_edge_cases.py::test_ec035_stable_nonconforming_state_never_converges
+  EC-036:
+    - tests/integration/test_terminal_edge_cases.py::test_ec036_nonterminal_frontier_without_eligible_role_is_deadlock
+  EC-037:
+    - tests/unit/test_protocol_kernel.py::test_measurement_requires_enough_comparable_history
+  EC-038:
+    - tests/unit/test_protocol_kernel.py::test_measurement_query_change_starts_unknown_segment
+  EC-039:
+    - tests/unit/test_protocol_kernel.py::test_hash_critical_ambiguous_values_are_rejected[value0]
+    - tests/unit/test_protocol_kernel.py::test_hash_critical_ambiguous_values_are_rejected[value1]
+  EC-040:
+    - tests/unit/test_protocol_kernel.py::test_ec040_contract_reference_change_cannot_share_measurement_trajectory
+  EC-041:
+    - tests/property/test_protocol_properties.py::test_map_insertion_order_never_changes_hash
+  EC-042:
+    - tests/property/test_protocol_properties.py::test_any_snapshot_component_tamper_is_rejected
+  EC-043:
+    - tests/integration/test_cli_and_graph.py::test_ec043_langgraph_checkpoint_cannot_verify_as_domain_snapshot
+  EC-044:
+    - tests/recovery/test_recovery.py::test_ec044_two_distinct_runs_cannot_share_langgraph_thread_id
+  EC-045:
+    - tests/recovery/test_recovery.py::test_replay_preserves_identity_hash_and_history
+  EC-046:
+    - tests/recovery/test_recovery.py::test_fork_preserves_parent_and_allocates_new_identity
+  EC-047:
+    - tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_misreport_owned_versions_written
+    - tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_hide_versions_read
+    - tests/unit/test_admission_integrity.py::test_ec047_duplicate_staged_write_and_duplicate_manifest_are_rejected
+    - tests/unit/test_admission_integrity.py::test_ec047_write_manifest_must_exactly_match_actual_staged_writes[missing]
+    - tests/unit/test_admission_integrity.py::test_ec047_write_manifest_must_exactly_match_actual_staged_writes[extra]
+    - tests/unit/test_admission_integrity.py::test_ec047_write_manifest_must_exactly_match_actual_staged_writes[reordered]
+    - tests/unit/test_admission_integrity.py::test_ec047_valid_write_manifest_matches_actual_staged_set
+  EC-048:
+    - tests/integration/test_external_failure_edges.py::test_ec048_role_timeout_is_bounded_and_never_invents_a_result
+  EC-049:
+    - tests/integration/test_external_failure_edges.py::test_ec049_unavailable_external_evidence_blocks_or_escalates
+  EC-050:
+    - tests/mutation/test_critical_mutations.py::test_offline_verifier_rejects_unsupported_snapshot_schema

@@ -1,0 +1,9 @@
+tests:
+- tests/unit/test_admission_integrity.py::test_illegal_or_incomplete_active_role_signals_are_rejected[start-payload0]
+- tests/unit/test_admission_integrity.py::test_illegal_or_incomplete_active_role_signals_are_rejected[change-payload1]
+- tests/unit/test_admission_integrity.py::test_illegal_or_incomplete_active_role_signals_are_rejected[exception-payload2]
+constraints: VAL-EVT-003, EC-017
+message: Failed: DID NOT RAISE <class 'domain_runtime.protocol.failures.DomainError'>
+observed: Author proposals can admit start after run initialization, change without an authored target, and exception without a repair target.
+expected: each illegal or incomplete signal fails as invalid_signal before frontier mutation.
+

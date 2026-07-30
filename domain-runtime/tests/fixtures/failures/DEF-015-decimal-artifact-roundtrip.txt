@@ -1,0 +1,10 @@
+DEF-015
+Canonical area: exact decimal protocol and mandatory numerical edge tests.
+Expected: a valid Decimal in an authored artifact payload retains its canonical
+identity through LangGraph state serialization and the deterministic run
+converges when expected and actual Decimal values are equal.
+Observed: LangGraph JSON state converts Decimal to a string. Reconstructing the
+RoleProposal then recomputes a different VersionedArtifact content hash and
+raises a Pydantic artifact-content-hash mismatch.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/integration/test_cli_and_graph.py::test_decimal_artifact_payload_survives_langgraph_state_roundtrip

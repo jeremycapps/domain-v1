@@ -1,0 +1,6 @@
+test: tests/unit/test_admission_integrity.py::test_frontier_rejects_duplicate_event_identity
+constraints: VAL-EVT-002, VAL-EVT-004
+message: Failed: DID NOT RAISE <class 'ValueError'>
+observed: DomainFrontier.create accepts two admitted events with the same event_id.
+expected: an event idempotency identity may be admitted at most once.
+

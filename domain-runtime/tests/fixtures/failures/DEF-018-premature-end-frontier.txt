@@ -1,0 +1,8 @@
+DEF-018
+Canonical case: EC-018
+Expected: an orchestrator end event before snapshot admission fails closed; a
+running frontier cannot contain the terminal end event.
+Observed: DomainFrontier.create accepts a validly hashed orchestrator end event
+while status remains running and no snapshot has been admitted.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_admission_integrity.py::test_ec018_running_frontier_rejects_orchestrator_end_before_snapshot

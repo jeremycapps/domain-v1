@@ -1,0 +1,10 @@
+DEF-025
+Canonical case: EC-047
+Expected: actual staged writes are unique. Duplicating the same artifact and
+duplicating its node_state.versions_written entry is rejected even though the
+two tuples are elementwise equal.
+Observed: admission checks only tuple equality, deduplicates the identical
+artifact while constructing the candidate, and accepts a node-state manifest
+that claims the same write twice.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_admission_integrity.py::test_ec047_duplicate_staged_write_and_duplicate_manifest_are_rejected

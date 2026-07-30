@@ -1,0 +1,9 @@
+DEF-009
+Canonical case: EC-048
+Expected: a model-backed role timeout receives bounded retry handling or a
+structured failed/suspended policy outcome, and no result or snapshot is
+invented.
+Observed: TimeoutError escapes from DeterministicImplementer.propose through
+the LangGraph invocation. No Domain frontier terminal outcome is returned.
+Executable reproducer:
+  .venv/bin/pytest -q tests/integration/test_external_failure_edges.py::test_ec048_role_timeout_is_bounded_and_never_invents_a_result

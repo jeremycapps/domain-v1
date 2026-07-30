@@ -1,0 +1,10 @@
+DEF-016
+Canonical area: validation constraints section 15, tolerance exactly at,
+below, and above the authored threshold.
+Expected: Decimal actual 1.10 conforms to expected 1.00 with inclusive authored
+tolerance 0.10.
+Observed: DeterministicVerifier compares actual == expected and ignores the
+authored tolerance, producing repeated nonconforming verdicts and no admitted
+snapshot.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/integration/test_cli_and_graph.py::test_authored_decimal_tolerance_is_inclusive_at_boundary

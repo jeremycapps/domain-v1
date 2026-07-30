@@ -1,0 +1,335 @@
+schema_version: domain.implemented_frontier/v1
+role: implementer
+base_frontier_hash: e098daacad3279e2d25f0661979e89722dc7db5a1933db3a8cdfe61198356c0b
+status: settled
+
+history:
+  - result: domain-langgraph-reference-runtime-implementation@1
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@1
+    implementation_frontier_sha256: 455f91d61ed40ddc9ba6a61de5eeb6a30c325984a0439a8801e27f16543bd9ba
+  - result: domain-langgraph-reference-runtime-implementation@2
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@2
+    implementation_frontier_sha256: 5dd56ed8372aa34db3504aebd55190223edd848b8fee9471f8e9c94b02e265bf
+  - result: domain-langgraph-reference-runtime-implementation@3
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@3
+    implementation_frontier_sha256: 744825f0cda618a1e8ecdea16c274e63e6ffc55c27c9dcdbda61655933bb8b14
+  - result: domain-langgraph-reference-runtime-implementation@4
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@4
+    implementation_frontier_sha256: 55e68259f60b1998db2e484a773295d1d090e948b0ed69f1fc5a5c28cc2bb35f
+  - result: domain-langgraph-reference-runtime-implementation@5
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@5
+    implementation_frontier_sha256: 16e86c72bf109d3c905c88f93b60e9eebefd24b9d02929d8bc829f6b6cf34c90
+  - result: domain-langgraph-reference-runtime-implementation@6
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@6
+    implementation_frontier_sha256: 7a6715035b8ee4918febb2eb2d06ea35d066f2456d4a771cd76fa75cfeebfe05
+  - result: domain-langgraph-reference-runtime-implementation@7
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@7
+    implementation_frontier_sha256: 0d35b771ffa92ae70800d0330ae27b508935ceb7dff9e2ce4c362c714e554ec0
+  - result: domain-langgraph-reference-runtime-implementation@8
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@8
+    implementation_frontier_sha256: 72c6338bc044b9925cd3e68840d24cb9df4655274687a095dd81fc0d118a39c1
+  - result: domain-langgraph-reference-runtime-implementation@9
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@9
+    implementation_frontier_sha256: aae063260099786632c1b7ffe8e9ff7bfcf4b21dc68ed02aaf73ffbc145db5af
+  - result: domain-langgraph-reference-runtime-implementation@10
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@10
+    implementation_frontier_sha256: b2f0af399eb77145dc9a11772973921b655d1e5d413decb1e9041ae846e05821
+  - result: domain-langgraph-reference-runtime-implementation@11
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@11
+    implementation_frontier_sha256: 072698f5899ff4b8e3ca8d65600654688b249602b684c165851c645a08c9c8e5
+  - result: domain-langgraph-reference-runtime-implementation@12
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@12
+    implementation_frontier_sha256: 9701164d8236a5c7056ab9153c55d8eb1004e352f7454185ed77e4f5de1a16d9
+  - result: domain-langgraph-reference-runtime-implementation@13
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@13
+    implementation_frontier_sha256: 6a85b817541bc05de7d54966c23461565f5b279cc3848f8988f96c1af8f1d3e5
+  - result: domain-langgraph-reference-runtime-implementation@14
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@14
+    implementation_frontier_sha256: bdb87dbfe4742b1907f1ffe68efe35c90cb695c9ff92ded8366d1827f2c4b8e2
+  - result: domain-langgraph-reference-runtime-implementation@15
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@15
+    implementation_frontier_sha256: 6beefcd2e3adf27f12f729599920af8fc01156183879b7bfd25c66576ad88850
+  - result: domain-langgraph-reference-runtime-implementation@16
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@16
+    implementation_frontier_sha256: 62ba3ae9a35ad5a20d20d917bb0640acd701cbaf9b21a6e1a40f01be928ed1d2
+  - result: domain-langgraph-reference-runtime-implementation@17
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@17
+    implementation_frontier_sha256: e831a35bf2d80c1d31a2e808709d10b96b975ffd5d09b9d747a8d19c47c8dcaa
+  - result: domain-langgraph-reference-runtime-implementation@18
+    evidence: domain-langgraph-reference-runtime-implementation-evidence@18
+    implementation_frontier_sha256: 0d0cb7ff6e525e978b0ec9c8c272efcb7a489ea6489a46fd31b1f9989f5b2c8a
+
+result:
+  object_id: domain-langgraph-reference-runtime-implementation
+  kind: result
+  version: 19
+  content_hash: d1c749770e701251955ec795f6668c77a7b2c220206a2a158fa39b2b6579224b
+  producing_role: implementer
+  producing_cycle: 19
+  dependencies:
+    - object_id: domain-langgraph-reference-runtime
+      kind: contract
+      version: 1
+      content_hash: 06f497838a87258c847a259e1dcdeb2ba28ee0591c4b1ec47b47664eaabbd7af
+    - object_id: domain-langgraph-reference-runtime-implementation
+      kind: prior_result
+      version: 18
+      content_hash: 0d0cb7ff6e525e978b0ec9c8c272efcb7a489ea6489a46fd31b1f9989f5b2c8a
+    - object_id: domain-langgraph-reference-runtime-verification-report
+      kind: verification_report
+      version: 18
+      content_hash: 9d338d8765c5d168300ba5b55e4374b5020085316a0ee956b2e2215f47310fcf
+    - object_id: domain-langgraph-reference-runtime-repair-frontier
+      kind: committed_frontier
+      version: 18
+      content_hash: e098daacad3279e2d25f0661979e89722dc7db5a1933db3a8cdfe61198356c0b
+  payload:
+    implementation_root: domain-runtime
+    language: python
+    python_version: 3.12.13
+    provider_neutral: true
+    substantive_nodes: [author, implementer, verifier, orchestrator]
+    mechanical_nodes: [suspend]
+    maintained_relations:
+      - contract
+      - validation_reference
+      - result_and_evidence
+      - authored_state
+      - implemented_state
+      - verified_state
+    capabilities:
+      - canonical_serialization_and_sha256_hashing
+      - immutable_versioned_protocol_models
+      - ownership_and_exact_dependency_validation
+      - transitive_staleness_derivation
+      - deterministic_scheduling_and_convergence
+      - atomic_sqlite_domain_admission
+      - stategraph_execution_with_separate_checkpoints
+      - deterministic_direct_repair_change_validation_change_fixtures
+      - escalation_interrupt_and_resume
+      - checkpoint_domain_frontier_reconciliation
+      - immutable_replay_and_identity_preserving_fork
+      - bounded_non_convergence
+      - portable_yaml_snapshot_and_offline_verification
+      - measurement_and_finite_differences
+      - cli_run_resume_inspect_history_verify_export
+      - bounded_role_retry_and_structured_failure_admission
+      - identity_preserving_durable_closure_reentry
+      - authoritative_running_frontier_reprojection_and_completion
+      - canonical_external_operation_identity_and_prepared_result_reuse
+      - exact_scalar_and_vector_componentwise_finite_differences
+      - typed_exact_decimal_artifact_roundtrip
+      - inclusive_authored_exact_decimal_tolerance
+      - full_identity_checkpoint_thread_ownership_validation
+      - coherent_terminal_end_and_snapshot_admission
+      - content_addressed_fork_lineage
+      - structured_nonmutating_incompatible_resume
+      - structured_langgraph_concurrent_update_rejection
+      - reference_segmented_measurement_motion
+      - exact_proposal_write_manifest_integrity
+      - current_dependency_read_manifest_integrity
+      - no_deduplication_staged_write_integrity
+    repairs:
+      DEF-001:
+        status: repaired
+        implementation: offline verifier recomputes every admitted event hash
+      DEF-002:
+        status: repaired
+        implementation: offline verifier rejects unsupported snapshot schema versions
+      DEF-003:
+        status: repaired
+        implementation: StateGraph conditional path map exposes complete public topology
+      DEF-004:
+        status: repaired
+        implementation: resume compatibility validates before checkpoint consumption
+      DEF-005:
+        status: repaired
+        implementation: active-role start and incomplete change or exception signals fail before admission
+      DEF-006:
+        status: repaired
+        implementation: committed frontiers reject duplicate object-version identities
+      DEF-007:
+        status: repaired
+        implementation: committed frontiers and proposal admission reject duplicate event identities
+      DEF-008:
+        status: repaired
+        implementation: admission enforces canonical event and evidence byte budgets
+      DEF-009:
+        status: repaired
+        implementation: retryable role timeouts exhaust the policy budget into a committed failed frontier
+      DEF-010:
+        status: repaired
+        implementation: unavailable external evidence becomes a structured execution failure without invented output
+      DEF-011:
+        status: repaired
+        implementation: matching re-entry returns the exact durably committed closure without new admission
+      DEF-012:
+        status: repaired
+        implementation: matching running re-entry continues from durable state and completes one atomic snapshot
+      DEF-013:
+        status: repaired
+        implementation: post-effect timeout reuses a staged proposal under the canonical operation identity
+      DEF-014:
+        status: repaired
+        implementation: canonical vector observations derive componentwise velocity and acceleration
+      DEF-015:
+        status: repaired
+        implementation: artifact JSON uses an explicit typed finite-decimal marker and strict reconstruction
+      DEF-016:
+        status: repaired
+        implementation: verifier applies nonnegative authored Decimal tolerance with an inclusive boundary
+      DEF-017:
+        status: repaired
+        implementation: checkpoint thread ownership rejects colliding distinct full run identities
+      DEF-018:
+        status: repaired
+        implementation: running frontiers reject end events while converged frontiers require one final admitted orchestrator end
+      DEF-019:
+        status: repaired
+        implementation: child forks bind the parent run, frontier, branch, and available snapshot through a child-local lineage event
+      DEF-020:
+        status: repaired
+        implementation: incompatible resolutions fail before checkpoint consumption as DomainError with incompatible_resume
+      DEF-021:
+        status: repaired
+        implementation: unreduced parallel LangGraph writes map to concurrent_update_conflict without snapshot admission
+      DEF-022:
+        status: repaired
+        implementation: stale measurement reference states yield unknown and cannot share a motion trajectory
+      DEF-023:
+        status: repaired
+        implementation: proposal artifacts must exactly equal the node-state versions_written manifest before admission
+      DEF-024:
+        status: repaired
+        implementation: versions_read must include all independently derived consumed dependencies and contain only unique current references
+      DEF-025:
+        status: repaired
+        implementation: duplicate staged writes or duplicate versions_written refs fail before equality and candidate construction
+
+evidence:
+  object_id: domain-langgraph-reference-runtime-implementation-evidence
+  kind: evidence
+  version: 19
+  content_hash: c34bd6150343e5c678451f1ccafb9e940260903d98380e39880616eb9a0bc7ef
+  producing_role: implementer
+  producing_cycle: 19
+  dependencies:
+    - object_id: domain-langgraph-reference-runtime-implementation
+      kind: result
+      version: 19
+      content_hash: d1c749770e701251955ec795f6668c77a7b2c220206a2a158fa39b2b6579224b
+  payload:
+    dependency_lock:
+      path: uv.lock
+      sha256: ee984d57ba5daa0d4d3ef60bce3f93aeb4a61a63cacfbbfcf94c713b6a846c1e
+      resolved_packages: 66
+    golden_snapshot:
+      path: examples/expected-snapshot.yaml
+      file_sha256: 2362948288853e148ec4e9f5c893be79c732460839e2e1bd2e3f85c12dc493e5
+      frontier_hash: 84fbaa2f4154314e34c332c4014e3b13287097128274eeea2ec25e6249789a72
+      snapshot_hash: e08e7506dc8c37dc039d7c7d021e1b1417b058c63fc88b17f39bb97a078871d1
+    implementation_owned_smoke:
+      command: uv run python tools/smoke.py
+      status: passed
+      direct_cycles: 3
+      tamper_rejected: true
+      zero_cycle_status: non_convergent
+      safe_parallel_roles: [author, implementer]
+    scenario_smoke:
+      direct: converged
+      repair: converged
+      contract_change: converged
+      validation_change: converged
+      escalation_initial: suspended
+      escalation_resume: converged
+      oscillation: non_convergent
+    static_checks:
+      ruff: passed
+      ruff_scope: src_and_tests
+      mypy: passed
+      mypy_source_files_checked: 51
+      compileall: passed
+      uv_lock_check: passed
+    verifier_suite:
+      preserved_unchanged: true
+      command: .venv/bin/python -m pytest -q tests
+      collected: 65
+      passed: 65
+      failed: 0
+      skipped: 0
+    targeted_repairs:
+      command: >-
+        .venv/bin/python -m pytest -q
+        tests/unit/test_admission_integrity.py::test_ec047_duplicate_staged_write_and_duplicate_manifest_are_rejected
+        tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_hide_versions_read
+        tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_misreport_owned_versions_written
+        tests/unit/test_admission_integrity.py
+        tests/golden/test_golden_traces.py
+      passed: 19
+      failed: 0
+    exact_tolerance_edges:
+      below: passed
+      boundary: passed
+      above: passed
+    thread_identity:
+      full_identity_compared: true
+      same_identity_reentry: passed
+      max_observed_length: 207
+      length_limit: 255
+    verifier_mutation_evidence:
+      command: .venv/bin/python -m pytest -q tests/mutation/test_critical_mutations.py
+      status: passed
+      critical_mutations_killed: 9
+      critical_mutations_total: 9
+    selected_component_hashes:
+      canonical_py: 4d05303c00b2f518f6a47690db63e9fc77645d750e9aaf80dad6153b887e82a0
+      artifacts_py: a5e80bf7be234041e6d1f16a1b68aaa9481cd79aa0efe63638bee05c518aac0f
+      measurement_py: 55bb6e060f5b704f5b97d2fd9be35a2b836ebd213195adf99fcce757ab4913ff
+      admission_py: e53698611ef935d42c1d23da55da3e9c110fade83fb6185a0ec138ff0c9587c7
+      dependencies_py: ddc75069ab1a28a08547f2f5e52e7ce92d771d1b39972a4bbb2ebe3c88d06774
+      frontier_py: e7f47d02b05ac1f06635943b509c8422a6f54dce17f85f04f3d8dcfed26382eb
+      branching_py: 2a7e229d96b13238004da2e00f6d31493a44f3ab54f56e59c885507009b40229
+      proposals_py: 2f47f7d8755ac0123f1720edf8c3f603d40304644fe2db0ffdfe464bd092b688
+      graph_py: 327b584ac43c20d2ac33a2bb3f0914ff25c58f9684e2d76cf623d82f6443dc49
+      langgraph_nodes_py: 6dd637157cfffd3cb2de9902797f949afd2df7acf743b8ebee6b9e765a4ef23a
+      langgraph_context_py: 6c5a93b2f5504b93416278dae2486213217854a6cf12e24ef289b74778a3456d
+      langgraph_failures_py: c1903ad56457e1702aec2f9d55ecc5259166648dc716cf56c8cf9e7437c01c1f
+      langgraph_state_py: d72aa2cfbc57962f860fe2a71c18b911c0b495e7142482a4c84547d9bec1dab5
+      roles_base_py: 154405bfd6577007cf5e2ce3f3d9f8144cb80631e09b87df53772da4374150dc
+      deterministic_roles_py: 6338c95af42c0e1effc41d0a6be431f6aaef193de421920f19bdab102f2c2b01
+      offline_verify_py: 5c7852a31f0d17a64ba434a0bdcaf9b12b163d52dc107e9819129617a4c513e5
+      runtime_py: b1a9a966e529ded5b8fc4ed4e33800435f3a16e26216f1615fffb6a141b7fe92
+      storage_schema_sql: 8e42b556f0527fc99bcf1e95e6dfaac7fe3074c321941c0efdb490167fecc8d7
+      smoke_py: fa53fe8978314f59a93b694978a629d3c4c02188859cb5b68a57f4bf0278acdb
+
+implemented_state:
+  role: implementer
+  local_status: settled
+  input_frontier_hash: e098daacad3279e2d25f0661979e89722dc7db5a1933db3a8cdfe61198356c0b
+  versions_read:
+    - domain-langgraph-reference-runtime@1
+    - domain-langgraph-reference-runtime-acceptance@1
+    - domain-langgraph-reference-runtime-implementation@1
+    - domain-langgraph-reference-runtime-implementation@2
+    - domain-langgraph-reference-runtime-implementation@3
+    - domain-langgraph-reference-runtime-implementation@4
+    - domain-langgraph-reference-runtime-implementation@5
+    - domain-langgraph-reference-runtime-implementation@6
+    - domain-langgraph-reference-runtime-implementation@7
+    - domain-langgraph-reference-runtime-implementation@8
+    - domain-langgraph-reference-runtime-implementation@9
+    - domain-langgraph-reference-runtime-implementation@10
+    - domain-langgraph-reference-runtime-implementation@11
+    - domain-langgraph-reference-runtime-implementation@12
+    - domain-langgraph-reference-runtime-implementation@13
+    - domain-langgraph-reference-runtime-implementation@14
+    - domain-langgraph-reference-runtime-implementation@15
+    - domain-langgraph-reference-runtime-implementation@16
+    - domain-langgraph-reference-runtime-implementation@17
+    - domain-langgraph-reference-runtime-implementation@18
+    - domain-langgraph-reference-runtime-verification-report@18
+  versions_written:
+    - domain-langgraph-reference-runtime-implementation@19
+    - domain-langgraph-reference-runtime-implementation-evidence@19
+  pending_reason: null
+  emitted_signal: next

@@ -1,0 +1,9 @@
+DEF-023
+Canonical case: EC-047
+Expected: a model-backed proposal whose artifact tuple and owned
+node_state.versions_written manifest disagree is rejected before any canonical
+write.
+Observed: reduce_frontier accepts the proposal, writes the Author artifacts,
+and commits a node state claiming that it wrote no versions.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_misreport_owned_versions_written

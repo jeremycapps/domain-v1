@@ -1,0 +1,6 @@
+test: tests/unit/test_admission_integrity.py::test_frontier_rejects_duplicate_object_version_with_different_content
+constraints: VAL-STA-003, VAL-STA-004, EC-014
+message: Failed: DID NOT RAISE <class 'ValueError'>
+observed: DomainFrontier.create accepts two artifacts with the same object_id and version but different content hashes and payloads.
+expected: same-version/different-content is rejected as corruption or version_conflict.
+

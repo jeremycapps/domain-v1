@@ -1,0 +1,7 @@
+test: tests/mutation/test_critical_mutations.py::test_offline_verifier_rejects_unsupported_snapshot_schema
+constraint: VAL-PER-006, VAL-SNP-003
+message: Failed: DID NOT RAISE <class 'ValueError'>
+reproduction: replace schema_version with domain.snapshot/v999, recompute snapshot_hash, then call verify_snapshot.
+observed: verification succeeds.
+expected: unsupported snapshot schema fails closed.
+

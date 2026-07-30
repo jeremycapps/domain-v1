@@ -1,0 +1,11 @@
+DEF-014
+Canonical area: validation constraints section 15, required numerical edge
+tests.
+Expected: vector observations with matching dimensions and units compute
+componentwise velocity and acceleration; mismatches fail closed or remain
+unknown.
+Observed: MeasurementObservation.value and MotionMetrics fields accept only
+Decimal or Unknown. Pydantic rejects the first vector observation before
+motion can be evaluated.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_protocol_kernel.py::test_vector_measurements_compute_componentwise_velocity_and_acceleration

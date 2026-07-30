@@ -1,0 +1,10 @@
+DEF-013
+Canonical case: EC-023
+Expected: when a role crashes after an external side effect but before returning
+its proposal, retry or resume uses an idempotency boundary and does not
+duplicate the side effect.
+Observed: the LangGraph role node immediately retries TimeoutError by invoking
+the role a second time. The external effect occurs twice before the run
+converges.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_ec023_retry_after_external_side_effect_does_not_duplicate_effect

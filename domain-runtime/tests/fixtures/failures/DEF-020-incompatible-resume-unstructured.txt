@@ -1,0 +1,10 @@
+DEF-020
+Canonical case: EC-029
+Expected: a resolution carrying another run's escalation identity fails as the
+structured Domain code incompatible_resume, and the target frontier remains
+unchanged.
+Observed: resume_deterministic raises a raw ValueError during prevalidation
+instead of DomainError(FailureCode.INCOMPATIBLE_RESUME). The frontier remains
+unchanged, but the required structured failure outcome is absent.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_ec029_resolution_from_another_run_is_structured_and_nonmutating

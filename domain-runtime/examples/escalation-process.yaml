@@ -1,0 +1,33 @@
+schema_version: domain.process/v1
+identity:
+  program_id: domain-reference
+  process_id: escalation-resume
+  run_id: golden-escalation-run
+  branch_id: root
+policy:
+  max_cycles: 8
+fixture:
+  escalate_role: verifier
+  object_ids:
+    contract: escalation-contract
+    validation_reference: escalation-validation
+    result: escalation-result
+    evidence: escalation-evidence
+    verdict: escalation-verdict
+  authored_target:
+    statement: This is Domain.
+  authored_acceptance:
+    criteria:
+      - id: statement_exact
+        operation: exact_match
+        actual_path: result.statement
+        expected: This is Domain.
+      - id: evidence_binds_result
+        operation: exact_dependency
+        required_dependency_kind: result
+  expected_result:
+    statement: This is Domain.
+  expected_evidence:
+    observation: deterministic_fixture
+    statement_observed: This is Domain.
+

@@ -1,0 +1,304 @@
+schema_version: domain.author_frontier/v1
+artifact_role: implementation_contract_and_validation_reference
+authority: subordinate_materialization_of_canonical_sources
+base_frontier_hash: bddbc42e1ca0a6312ac32bfc9ed0c68d2aa32f019da2b988e9a392bf2b352276
+status: settled
+
+canonical_sources:
+  - rank: 1
+    path: domain-example.yaml
+    sha256: 24fe04d04e5414251906df7ae1ea0cd5e40323b1fe529b542b844b5bc774276a
+  - rank: 2
+    path: domain-langgraph-validation-constraints.md
+    sha256: b9523bbc79e7ac9c65ae4e0848f27ff309af03b75829a5f0a03f8a4d1e64180b
+  - rank: 3
+    path: domain-langgraph-implementation-deliverables.md
+    sha256: e8b68f1c1cfa93c801d5b377dfee456f38a25ced135f1fec81b8e527f67cf450
+  - rank: 4
+    path: domain-langgraph-reference-implementation-spec.md
+    sha256: ca8562cefd65a9622a916336e22966716808cd3580a961f7bbe5dcc57ad322b3
+  - rank: 5
+    path: domain-langgraph-orchestrator-role.md
+    sha256: f6ee4ce6c24282d679c0c88a0d2c64bd8bdccb9bf96e71260723a15fdb862b91
+
+conflict_assessment:
+  result: no_specification_conflict
+  notes:
+    - The different source-reading sequences are procedural directives for
+      different roles; they do not alter the canonical authority order.
+    - The suspend node is a mechanical LangGraph adapter and is not a fifth
+      substantive Domain node.
+    - current_verdict is a projection of the verdict artifact head and is not
+      a seventh maintained relation.
+    - LangGraph END and checkpoints remain execution facts, never Domain
+      snapshot admission.
+
+contract:
+  contract_id: domain-langgraph-reference-runtime
+  version: 1
+  content_status: settled
+  implementation_root: domain-runtime
+  language: python
+  python_requirement: ">=3.12"
+  required_outcome: >-
+    A provider-neutral deterministic Domain runtime in which Author,
+    Implementer, and Verifier submit owned proposals to one deterministic
+    Orchestrator sink, and exactly one portable snapshot is atomically admitted
+    only at one coherent, conforming, settled frontier.
+
+  substantive_topology:
+    active_nodes: [author, implementer, verifier]
+    sink: orchestrator
+    exact_relation_heads:
+      - contract
+      - validation_reference
+      - result_and_evidence
+      - authored_state
+      - implemented_state
+      - verified_state
+    allowed_mechanical_nodes: [suspend]
+    forbidden_substantive_nodes: [validator]
+
+  ownership:
+    author:
+      artifacts: [contract, validation_reference]
+      node_state: authored_state
+    implementer:
+      artifacts: [result, evidence]
+      node_state: implemented_state
+    verifier:
+      artifacts: [verdict]
+      node_state: verified_state
+    orchestrator:
+      fields:
+        - schedule
+        - cycle_ordinal
+        - event_ordinal
+        - derived_staleness
+        - admitted_events
+        - run_status
+        - convergence_report
+        - snapshot
+
+  dependency_graph:
+    result: [contract]
+    evidence: [result]
+    verdict: [contract, validation_reference, result, evidence]
+    snapshot: [contract, validation_reference, result, evidence, verdict]
+
+  required_pure_functions:
+    - canonicalize
+    - content_hash
+    - verify_hash
+    - validate_ownership
+    - validate_dependencies
+    - derive_staleness
+    - order_proposals
+    - order_events
+    - eligible_roles
+    - evaluate_convergence
+    - construct_snapshot
+    - measure
+    - reduce_frontier
+
+  required_state_transitions:
+    - from: empty_frontier
+      eligible_roles: [author]
+    - from: authored_frontier
+      eligible_roles: [implementer]
+    - from: implemented_frontier
+      eligible_roles: [verifier]
+    - from: verified_conforming_frontier
+      eligible_roles: []
+      orchestrator_action: admit_snapshot_and_end
+    - from: valid_escalation
+      orchestrator_action: suspend
+    - from: exhausted_cycle_budget
+      orchestrator_action: terminate_non_convergent
+    - from: nonterminal_without_eligible_role
+      orchestrator_action: fail_scheduling_deadlock
+
+  admission:
+    store: sqlite
+    separate_from_langgraph_checkpoints: true
+    append_only: true
+    atomic_batch: true
+    optimistic_key: base_frontier_hash
+    retry_rule: same_idempotency_key_and_same_content_returns_original
+    corruption_rule: same_idempotency_key_and_different_content_fails_integrity
+    closure_rule: snapshot_end_and_converged_status_commit_once
+
+  canonicalization:
+    format: canonical_json
+    encoding: utf-8
+    unicode: NFC
+    line_endings: LF
+    object_keys: lexicographic
+    array_order: preserved
+    binary_float: rejected
+    non_finite_number: rejected
+    exact_decimal: typed_normalized_base10_string
+    digest: sha256
+    hash_envelopes:
+      artifact_content_hash:
+        include:
+          - object_id
+          - kind
+          - version
+          - producing_role
+          - producing_cycle
+          - dependencies
+          - payload
+        exclude: [ref.content_hash]
+      frontier_hash:
+        include: all_semantic_frontier_fields
+        exclude: [frontier_hash]
+      snapshot_hash:
+        include: all_portable_snapshot_fields
+        exclude: [snapshot_hash]
+    intake_aliases:
+      validator: verifier
+    alias_normalization_must_precede_hashing: true
+
+  ordinal_semantics:
+    cycle_ordinal:
+      initial: 0
+      increment: >-
+        Once per successfully admitted active-role proposal batch or admitted
+        resolution that creates a new committed work frontier.
+      no_increment:
+        - initial scheduling from frontier zero
+        - pure scheduling reevaluation with no admitted work
+        - snapshot-only closure of the already evaluated frontier
+      budget_boundary: >-
+        After evaluating convergence at cycle_ordinal equal to max_cycles,
+        terminate non_convergent if false and schedule no further active work.
+    event_ordinal:
+      initial_start_event: 1
+      increment: once_per_admitted_event
+      closure: end_is_the_final_event_and_is_atomic_with_snapshot
+    deterministic_order:
+      - cycle_ordinal
+      - canonical_role_order
+      - role_local_ordinal
+      - content_hash
+    canonical_role_order: [author, implementer, verifier, orchestrator]
+
+  adapter:
+    graph_api: StateGraph
+    entry: orchestrator
+    active_return: orchestrator
+    orchestrator_routing: conditional_only
+    role_proposal_channels:
+      - author_proposal
+      - implementer_proposal
+      - verifier_proposal
+    checkpoint_test_backend: InMemorySaver
+    checkpoint_local_backend: SqliteSaver
+    required_durability: sync
+    thread_id_rule: unique_per_run
+    resume_command: Command_resume
+
+  package_acceptance:
+    - clean_locked_install
+    - python_module_help
+    - offline_deterministic_tests
+    - validation_gates_A_through_E
+    - required_50_edge_cases
+    - golden_direct_repair_change_and_escalation_traces
+    - crash_resume_equivalence
+    - offline_snapshot_verification
+    - exactly_one_snapshot_and_end_per_converged_run
+
+validation_reference:
+  validation_reference_id: domain-langgraph-reference-runtime-acceptance
+  version: 1
+  content_status: settled
+  fail_closed: true
+  blocking_gates: [A, B, C, D, E]
+  optional_gate: F
+  proof_obligations:
+    topology:
+      - exactly_three_substantive_active_nodes
+      - exactly_one_orchestrator_sink
+      - exactly_six_typed_maintained_relations
+      - active_nodes_always_return_to_orchestrator
+    protocol:
+      - canonical_hashes_are_deterministic
+      - history_is_immutable
+      - ownership_is_enforced_twice
+      - dependencies_are_exact
+      - staleness_is_transitive
+      - unknown_is_distinct
+    execution:
+      - proposal_batches_are_atomic
+      - concurrent_event_order_is_deterministic
+      - role_reexecution_is_idempotent
+      - cycle_budget_precedes_langgraph_recursion_backstop
+      - escalation_resume_preserves_frontier
+      - crash_resume_matches_uninterrupted_run
+    closure:
+      - every_convergence_invariant_is_reported
+      - stale_or_nonconforming_state_never_closes
+      - snapshot_and_end_are_atomic
+      - checkpoint_is_never_a_snapshot
+      - exported_snapshot_verifies_without_runtime_state
+      - tampering_fails_verification
+      - one_run_has_at_most_one_terminal_snapshot
+
+golden_fixture_authoring:
+  fixture_id: domain-direct-convergence-v1
+  fixed_identity:
+    program_id: domain-reference
+    process_id: direct-convergence
+    run_id: golden-direct-run
+    branch_id: root
+  object_ids:
+    contract: golden-contract
+    validation_reference: golden-validation
+    result: golden-result
+    evidence: golden-evidence
+    verdict: golden-verdict
+  authored_target:
+    statement: This is Domain.
+    product_promise: Upload the file. Recover the work. Continue safely.
+  authored_acceptance:
+    criteria:
+      - id: statement_exact
+        operation: exact_match
+        actual_path: result.statement
+        expected: This is Domain.
+      - id: evidence_binds_result
+        operation: exact_dependency
+        required_dependency_kind: result
+  expected_result:
+    statement: This is Domain.
+  expected_evidence:
+    observation: deterministic_fixture
+    statement_observed: This is Domain.
+  expected_verdict:
+    conformance: conforming
+    evidence_sufficiency: sufficient
+    criteria_outcomes:
+      - criterion_id: statement_exact
+        passed: true
+      - criterion_id: evidence_binds_result
+        passed: true
+  expected_trace:
+    - start
+    - author_next
+    - implementer_next
+    - verifier_next
+    - end
+
+handoff:
+  implementer_may_write:
+    - domain-runtime/**
+  verifier_may_write:
+    - domain-runtime/tests/**
+    - domain-runtime/validation-report.json
+    - domain-runtime/validation-report.md
+  author_retains:
+    - domain-langgraph-author-frontier.yaml
+  next_signal: next
+  next_role: implementer

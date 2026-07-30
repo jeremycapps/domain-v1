@@ -1,0 +1,8 @@
+DEF-024
+Canonical case: EC-047
+Expected: a model-backed proposal's node_state.versions_read manifest exactly
+accounts for the current dependencies consumed by its artifacts.
+Observed: an Implementer proposal whose result depends on the current contract
+is admitted after versions_read is replaced with an empty tuple.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/unit/test_admission_integrity.py::test_ec047_model_proposal_cannot_hide_versions_read

@@ -1,0 +1,10 @@
+DEF-011
+Canonical case: EC-025
+Expected: after a snapshot is durably committed but the process crashes before
+the runtime or CLI response, resuming the same run reports the existing closure
+and never emits a second snapshot.
+Observed: the second run attempt fails in MemoryAdmissionStore.create_run with
+"run already exists" instead of returning the already-admitted converged
+frontier and snapshot.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_ec025_resume_after_snapshot_commit_returns_existing_closure

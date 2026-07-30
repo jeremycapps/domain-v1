@@ -1,0 +1,8 @@
+DEF-010
+Canonical case: EC-049
+Expected: unavailable external evidence blocks or escalates; absence is never
+treated as sufficient evidence, and no snapshot is admitted.
+Observed: missing external evidence raises a raw KeyError from the deterministic
+role adapter. No Domain frontier terminal outcome is returned.
+Executable reproducer:
+  .venv/bin/pytest -q tests/integration/test_external_failure_edges.py::test_ec049_unavailable_external_evidence_blocks_or_escalates

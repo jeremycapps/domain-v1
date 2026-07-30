@@ -1,0 +1,7 @@
+test: tests/mutation/test_critical_mutations.py::test_offline_verifier_recomputes_each_admitted_event_hash
+constraint: VAL-SNP-003, VAL-SNP-004, VAL-EVT-004
+message: Failed: DID NOT RAISE <class 'ValueError'>
+reproduction: mutate an admitted event content_hash, recompute the enclosing frontier and snapshot hashes, then call verify_snapshot.
+observed: verification succeeds.
+expected: verification rejects the event-history integrity mismatch.
+

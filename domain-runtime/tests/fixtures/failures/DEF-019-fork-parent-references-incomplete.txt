@@ -1,0 +1,10 @@
+DEF-019
+Canonical case: EC-046
+Expected: a fork preserves parent history by reference and records the parent
+run, checkpoint/frontier, and snapshot references while allocating a new
+identity.
+Observed: fork_frontier records parent_run_id but leaves parent_snapshot_id
+unset even when forking a converged frontier whose snapshot is available.
+There is no recorded checkpoint/frontier reference in the child identity.
+Executable reproducer:
+  .venv/bin/python -m pytest -q tests/recovery/test_recovery.py::test_fork_preserves_parent_and_allocates_new_identity

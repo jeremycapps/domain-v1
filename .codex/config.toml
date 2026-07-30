@@ -1,0 +1,11 @@
+[agents.domain_author]
+description = "Owns contracts, validation references, and authored state."
+config_file = "agents/domain-author.toml"
+
+[agents.domain_implementer]
+description = "Implements the Domain LangGraph runtime."
+config_file = "agents/domain-implementer.toml"
+
+[agents.domain_verifier]
+description = "Independently validates the implementation."
+config_file = "agents/domain-verifier.toml"
